@@ -23,7 +23,7 @@ latest_builds:
         distribution: "edge"
         alpine_tree: "edge"
         alpine_role: "edge"
-        apk_version: "24.0.0_git20261005-r1"
+        apk_version: "24.0.0_git20261207-r1"
         apk_packages: ["srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
         architectures:
           - "amd64"
@@ -60,8 +60,8 @@ latest_builds:
           - "amd64"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
         alpine_role: "stable"
         apk_version: "1.6.2.24-r1"
         apk_packages: ["fax", "odbc"]
@@ -79,8 +79,8 @@ latest_builds:
           - "amd64"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
         alpine_role: "stable"
         apk_version: "1.8.32.3-r1"
         apk_packages: ["fax", "odbc"]
@@ -152,8 +152,8 @@ latest_builds:
           - "amd64"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
         alpine_role: "stable"
         apk_version: "14.7.8-r1"
         apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "mobile"]
@@ -178,8 +178,8 @@ latest_builds:
           - "amd64"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
         alpine_role: "stable"
         apk_version: "16.30.1-r1"
         apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "mobile"]
@@ -226,8 +226,8 @@ latest_builds:
           - "amd64"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
         alpine_role: "stable"
         apk_version: "18.26.4-r1"
         apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "mobile"]
@@ -514,15 +514,6 @@ latest_builds:
           - "amd64"
           - "arm64"
 
-      - os: "alpine"
-        distribution: "edge"
-        alpine_tree: "edge"
-        alpine_role: "edge"
-        apk_version: "22.10.1-r1"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
     tarball_sha256: "0953564c44fa49827f3c9d70ca6e80db83828c9848440852c6be44c961855353"
     superseded_by: "22.11.0"
     deprecated_at: "2026-10-09T14:45:57Z"
@@ -552,15 +543,6 @@ latest_builds:
           - "arm64"
         additional_tags: "experimental"
 
-      - os: "alpine"
-        distribution: "edge"
-        alpine_tree: "edge"
-        alpine_role: "edge"
-        apk_version: "23.4.1-r1"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
     tarball_sha256: "9d90269af187c8437087ba96f569e656a6a4a9a0a2347489c9e81ff1c37d2c51"
     superseded_by: "23.5.0"
     deprecated_at: "2026-10-09T14:45:57Z"
@@ -573,17 +555,6 @@ latest_builds:
           - "amd64"
           - "arm64"
 
-      - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
-        alpine_role: "stable"
-        apk_version: "22.8.0.4-r1"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
-          - "armv7"
-          - "armhf"
     superseded_by: "22.8-cert5"
     deprecated_at: "2026-10-26T11:33:15Z"
   - version: "20.21.0"
@@ -595,15 +566,6 @@ latest_builds:
           - "amd64"
           - "arm64"
 
-      - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
-        alpine_role: "stable"
-        apk_version: "20.21.0-r1"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
     superseded_by: "20.22.0"
     deprecated_at: "2026-12-09T19:32:19Z"
   - version: "22.11.0"
@@ -616,16 +578,14 @@ latest_builds:
           - "arm64"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
-        alpine_role: "stable"
+        distribution: "edge"
+        alpine_tree: "edge"
+        alpine_role: "edge"
         apk_version: "22.11.0-r1"
         apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
         architectures:
           - "amd64"
           - "arm64"
-          - "armv7"
-          - "armhf"
     superseded_by: "22.12.0"
     deprecated_at: "2026-12-09T19:32:19Z"
   - version: "23.5.0"
@@ -645,16 +605,14 @@ latest_builds:
         additional_tags: "experimental"
 
       - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
-        alpine_role: "stable"
+        distribution: "edge"
+        alpine_tree: "edge"
+        alpine_role: "edge"
         apk_version: "23.5.0-r1"
         apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
         architectures:
           - "amd64"
           - "arm64"
-          - "armv7"
-          - "armhf"
     superseded_by: "23.6.0"
     deprecated_at: "2026-12-09T19:32:19Z"
   - version: "24.0.0-rc2"
@@ -666,17 +624,6 @@ latest_builds:
           - "amd64"
           - "arm64"
 
-      - os: "alpine"
-        distribution: "3.24"
-        alpine_tree: "v3.24"
-        alpine_role: "stable"
-        apk_version: "24.0.0_rc2-r0"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
-          - "armv7"
-          - "armhf"
     superseded_by: "24.0.0-rc3"
     deprecated_at: "2026-10-26T11:33:15Z"
   - version: "20.7-cert12"
@@ -721,6 +668,15 @@ latest_builds:
           - "amd64"
           - "arm64"
 
+      - os: "alpine"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
+        alpine_role: "stable"
+        apk_version: "20.22.0-r1"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
     additional_tags: "20"
   - version: "20.7-cert13"
     tarball_sha256: "19266cadae683c5fbf81526f4387c4ee57edcfcbee074ca6858bf9b875ea8615"
@@ -741,6 +697,17 @@ latest_builds:
           - "amd64"
           - "arm64"
 
+      - os: "alpine"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
+        alpine_role: "stable"
+        apk_version: "22.12.0-r1"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
+          - "armv7"
+          - "armhf"
     additional_tags: "22"
   - version: "22.8-cert6"
     tarball_sha256: "e953c3fa570b69bb78eeba89e0d6287a75186fb6fbdd9f178ce0a1194a34d90a"
@@ -751,6 +718,17 @@ latest_builds:
           - "amd64"
           - "arm64"
 
+      - os: "alpine"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
+        alpine_role: "stable"
+        apk_version: "22.8.0.6-r1"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
+          - "armv7"
+          - "armhf"
     additional_tags: "22-cert"
   - version: "23.6.0"
     tarball_sha256: "f9194d92dae1a2c3cc71ef0953dff93ec83aff972cb07273d7df9d0345034346"
@@ -768,6 +746,17 @@ latest_builds:
           - "arm64"
         additional_tags: "experimental"
 
+      - os: "alpine"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
+        alpine_role: "stable"
+        apk_version: "23.6.0-r1"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
+          - "armv7"
+          - "armhf"
     additional_tags: "23"
   - version: "24.0.0"
     tarball_sha256: "ece42a75bc965180007c56b03f2fd1dc8484eb84fc4cddc090db0ee5d5da1af9"
@@ -778,6 +767,17 @@ latest_builds:
           - "amd64"
           - "arm64"
 
+      - os: "alpine"
+        distribution: "3.25"
+        alpine_tree: "v3.25"
+        alpine_role: "stable"
+        apk_version: "24.0.0-r0"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
+          - "armv7"
+          - "armhf"
     additional_tags: "latest,stable,24"
 metadata:
   generated_at: "2026-12-09T04:33:13Z"
