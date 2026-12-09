@@ -1,6 +1,6 @@
 # Asterisk Docker Images
 
-Production-ready Docker images for Asterisk PBX with advanced DRY template system, supporting 31 versions from 1.2.40 to 24.0.0 plus git development builds.
+Production-ready Docker images for Asterisk PBX with advanced DRY template system, supporting 25 versions from 1.2.40 to 24.0.0 plus git development builds.
 
 ## Quick Start
 
@@ -54,23 +54,13 @@ All supported Asterisk versions with automatic variant detection. Generated buil
 | **git** | experimental-git | Forky | amd64, arm64 |
 | **git** | `testing,dev` | Edge | amd64, arm64 |
 | **24.0.0** | `latest,stable,24` | Trixie | amd64, arm64 |
-| **24.0.0-rc3** | - | Trixie | amd64, arm64 |
 | **23.6.0** | 23 | Trixie | amd64, arm64 |
 | **23.6.0** | experimental | Forky | amd64, arm64 |
-| **23.5.0** | - | Trixie | amd64, arm64 |
-| **23.5.0** | experimental | Forky | amd64, arm64 |
-| **23.5.0** | - | 3.24 | amd64, arm64, armv7, armhf |
 | **22.12.0** | 22 | Trixie | amd64, arm64 |
-| **22.11.0** | - | Trixie | amd64, arm64 |
-| **22.11.0** | - | 3.24 | amd64, arm64, armv7, armhf |
 | **22.8-cert6** | 22-cert | Trixie | amd64, arm64 |
-| **22.8-cert5** | - | Trixie | amd64, arm64 |
 | **21.12.3** | 21 | Trixie | amd64, arm64 |
 | **20.22.0** | 20 | Trixie | amd64, arm64 |
-| **20.21.0** | - | Trixie | amd64, arm64 |
-| **20.21.0** | - | 3.24 | amd64, arm64 |
 | **20.7-cert13** | 20-cert | Trixie | amd64, arm64 |
-| **20.7-cert12** | - | Trixie | amd64, arm64 |
 | **19.8.1** | 19 | Bookworm | amd64 |
 | **18.26.4** | 18 | Trixie | amd64 |
 | **18.26.4** | 18 | 3.24 | amd64, arm64 |
@@ -101,6 +91,12 @@ These versions are no longer built but kept here for historical reference. Exist
 
 | Version | Deprecated | Superseded by |
 | ------- | ---------- | ------------- |
+| **24.0.0-rc3** | 2026-12-09 | `24.0.0` |
+| **23.5.0** | 2026-12-09 | `23.6.0` |
+| **22.11.0** | 2026-12-09 | `22.12.0` |
+| **22.8-cert5** | 2026-12-09 | `22.8-cert6` |
+| **20.21.0** | 2026-12-09 | `20.22.0` |
+| **20.7-cert12** | 2026-12-09 | `20.7-cert13` |
 | **24.0.0-rc2** | 2026-10-26 | `24.0.0-rc3` |
 | **22.8-cert4** | 2026-10-26 | `22.8-cert5` |
 | **20.7-cert11** | 2026-10-26 | `20.7-cert12` |
