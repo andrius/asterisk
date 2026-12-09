@@ -204,14 +204,14 @@ docker run --rm andrius/asterisk:22-alpine asterisk -V
 docker run --rm andrius/asterisk:22-cert-alpine asterisk -V
 
 # Fully pinned (immutable) - exact Asterisk + exact Alpine, for reproducible deploys
-docker run --rm andrius/asterisk:22.10.1-alpine-3.24 asterisk -V
+docker run --rm andrius/asterisk:22.11.0-alpine-3.25 asterisk -V
 ```
 
 The Alpine images share the same runtime UX as Debian: the PUID/PGID entrypoint, the healthcheck, the `-U asterisk` privilege drop, and `ASTERISK_TERMINAL_OPTS` all behave identically (`bash`, `shadow`, and `procps` are installed for parity). The in-container `asterisk` user is normalized to uid/gid `1000` with home `/home/asterisk`, matching the Debian image.
 
 ### Alpine tag lattice
 
-Alpine tags cross two axes: the **Asterisk identity** (the `{line}` token like `22` or `22-cert`, or `24-rc` for a release candidate, and the full `{version}` like `22.10.1` or `22.8-cert3`) and the **Alpine identity** (implicit, minted only for the current stable Alpine tree, or explicit `-{alpine}` like `-3.24` / `-edge`). Gating the implicit tags to the stable tree is what lets `edge` coexist without stealing the generic tags.
+Alpine tags cross two axes: the **Asterisk identity** (the `{line}` token like `22` or `22-cert`, or `24-rc` for a release candidate, and the full `{version}` like `22.10.1` or `22.8-cert3`) and the **Alpine identity** (implicit, minted only for the current stable Alpine tree, or explicit `-{alpine}` like `-3.25` / `-edge`). Gating the implicit tags to the stable tree is what lets `edge` coexist without stealing the generic tags.
 
 | Tag pattern | Example | Meaning |
 | ----------- | ------- | ------- |
@@ -219,12 +219,12 @@ Alpine tags cross two axes: the **Asterisk identity** (the `{line}` token like `
 | `stable-alpine` | `stable-alpine` | Newest LTS Asterisk on the current stable Alpine (the Alpine twin of `stable`) |
 | `{line}-alpine` | `22-alpine`, `22-cert-alpine` | Newest release of that line on the **stable** Alpine tree |
 | `{version}-alpine` | `22.10.1-alpine`, `22.8-cert3-alpine` | That exact Asterisk version on the stable Alpine tree |
-| `{line}-alpine-{alpine}` | `22-alpine-3.24`, `22-alpine-edge` | That line pinned to a specific Alpine release |
-| `{version}-alpine-{alpine}` | `22.10.1-alpine-3.24` | Fully pinned: exact Asterisk + exact Alpine (immutable) |
-| `stable-alpine-{alpine}` | `stable-alpine-3.24` | The newest LTS Asterisk pinned to a specific Alpine release |
+| `{line}-alpine-{alpine}` | `22-alpine-3.25`, `22-alpine-edge` | That line pinned to a specific Alpine release |
+| `{version}-alpine-{alpine}` | `22.11.0-alpine-3.25` | Fully pinned: exact Asterisk + exact Alpine (immutable) |
+| `stable-alpine-{alpine}` | `stable-alpine-3.25` | The newest LTS Asterisk pinned to a specific Alpine release |
 | `git-alpine` / `testing-alpine` / `dev-alpine` | | Asterisk git master on Alpine `edge` (bleeding edge) |
 
-The `{version}_{os}-{distribution}` underscore twin (`22.10.1_alpine-3.24`) is published for every Alpine leg too, matching the Debian convention. Explicit `-{alpine}` tags are always minted; the unsuffixed twins (`22-alpine`, `alpine`) ride only the current stable Alpine tree, so when a new Alpine stable is released the generic tags follow it automatically and the previous one keeps its `-{alpine}`-suffixed tags.
+The `{version}_{os}-{distribution}` underscore twin (`22.11.0_alpine-3.25`) is published for every Alpine leg too, matching the Debian convention. Explicit `-{alpine}` tags are always minted; the unsuffixed twins (`22-alpine`, `alpine`) ride only the current stable Alpine tree. Images are built on one Alpine release at a time (currently 3.25) plus `edge`: when the base moves to a new Alpine stable, the older release stops being rebuilt, and its already-published `-{alpine}`-suffixed tags stay on the registry unchanged.
 
 ### How Alpine versions stay current
 
