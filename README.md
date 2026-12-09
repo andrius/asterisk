@@ -54,24 +54,29 @@ All supported Asterisk versions with automatic variant detection. Generated buil
 | **git** | experimental-git | Forky | amd64, arm64 |
 | **git** | `testing,dev` | Edge | amd64, arm64 |
 | **24.0.0** | `latest,stable,24` | Trixie | amd64, arm64 |
+| **24.0.0** | `latest,stable,24` | 3.25 | amd64, arm64, armv7, armhf |
 | **23.6.0** | 23 | Trixie | amd64, arm64 |
 | **23.6.0** | experimental | Forky | amd64, arm64 |
+| **23.6.0** | 23 | 3.25 | amd64, arm64, armv7, armhf |
 | **22.12.0** | 22 | Trixie | amd64, arm64 |
+| **22.12.0** | 22 | 3.25 | amd64, arm64, armv7, armhf |
 | **22.8-cert6** | 22-cert | Trixie | amd64, arm64 |
+| **22.8-cert6** | 22-cert | 3.25 | amd64, arm64, armv7, armhf |
 | **21.12.3** | 21 | Trixie | amd64, arm64 |
 | **20.22.0** | 20 | Trixie | amd64, arm64 |
+| **20.22.0** | 20 | 3.25 | amd64, arm64 |
 | **20.7-cert13** | 20-cert | Trixie | amd64, arm64 |
 | **19.8.1** | 19 | Bookworm | amd64 |
 | **18.26.4** | 18 | Trixie | amd64 |
-| **18.26.4** | 18 | 3.24 | amd64, arm64 |
+| **18.26.4** | 18 | 3.25 | amd64, arm64 |
 | **18.9-cert18** | 18-cert | Trixie | amd64, arm64 |
 | **17.9.4** | 17 | Bookworm | amd64 |
 | **16.30.1** | 16 | Bookworm | amd64 |
-| **16.30.1** | 16 | 3.24 | amd64, arm64 |
+| **16.30.1** | 16 | 3.25 | amd64, arm64 |
 | **16.8-cert14** | 16-cert | Buster | amd64 |
 | **15.7.4** | 15 | Buster | amd64 |
 | **14.7.8** | 14 | Buster | amd64 |
-| **14.7.8** | 14 | 3.24 | amd64 |
+| **14.7.8** | 14 | 3.25 | amd64 |
 | **13.38.3** | 13 | Buster | amd64 |
 | **13.21-cert6** | 13-cert | Buster | amd64 |
 | **12.8.2** | 12 | Jessie | amd64 |
@@ -79,9 +84,9 @@ All supported Asterisk versions with automatic variant detection. Generated buil
 | **11.6-cert18** | 11-cert | Jessie | amd64 |
 | **10.12.4** | 10 | Jessie | amd64 |
 | **1.8.32.3** | 1.8 | Jessie | amd64 |
-| **1.8.32.3** | 1.8 | 3.24 | amd64 |
+| **1.8.32.3** | 1.8 | 3.25 | amd64 |
 | **1.6.2.24** | 1.6 | Jessie | amd64 |
-| **1.6.2.24** | 1.6 | 3.24 | amd64 |
+| **1.6.2.24** | 1.6 | 3.25 | amd64 |
 | **1.4.44** | 1.4 | Jessie | amd64 |
 | **1.2.40** | 1.2 | Stretch | amd64 |
 
