@@ -53,9 +53,9 @@ base:
   os: debian
 build:
   args:
-    ASTERISK_VERSION: git-ec6a521
+    ASTERISK_VERSION: git-b02d48f
     DEBIAN_FRONTEND: noninteractive
-    GIT_SHA: ec6a521
+    GIT_SHA: b02d48f
   optimization:
     cache_mounts: true
     parallel_jobs: 8

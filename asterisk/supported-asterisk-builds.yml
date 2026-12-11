@@ -786,5 +786,5 @@ metadata:
   supported_architectures: ["amd64", "arm64"]
   mode: "manual"
   git_support: true
-  git_sha: "ec6a521"
-  last_git_update: "2026-12-03T19:17:40Z"
+  git_sha: "b02d48f"
+  last_git_update: "2026-12-11T08:53:55Z"
