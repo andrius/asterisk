@@ -9,12 +9,12 @@ FROM debian:trixie AS asterisk-builder
 
 LABEL maintainer="Andrius Kairiukstis <k@andrius.mobi>"
 LABEL org.opencontainers.image.title="Asterisk PBX Builder (Git Development)"
-LABEL org.opencontainers.image.description="Build stage for Asterisk git-b02d48f"
-LABEL org.opencontainers.image.version="git-b02d48f"
+LABEL org.opencontainers.image.description="Build stage for Asterisk git-577712c"
+LABEL org.opencontainers.image.version="git-577712c"
 LABEL org.opencontainers.image.source="https://github.com/asterisk/asterisk"
 
 # Build arguments
-ARG GIT_SHA=b02d48f
+ARG GIT_SHA=577712c
 ARG JOBS=8
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TARGETARCH
@@ -76,12 +76,12 @@ FROM debian:trixie AS asterisk-runtime
 
 LABEL maintainer="Andrius Kairiukstis <k@andrius.mobi>"
 LABEL org.opencontainers.image.title="Asterisk PBX (Git Development)"
-LABEL org.opencontainers.image.description="Asterisk git-b02d48f on Debian trixie"
-LABEL org.opencontainers.image.version="git-b02d48f"
+LABEL org.opencontainers.image.description="Asterisk git-577712c on Debian trixie"
+LABEL org.opencontainers.image.version="git-577712c"
 LABEL org.opencontainers.image.source="https://github.com/asterisk/asterisk"
 
 # Runtime environment
-ARG GIT_SHA=b02d48f
+ARG GIT_SHA=577712c
 ARG TARGETARCH
 ENV GIT_SHA=${GIT_SHA}
 
