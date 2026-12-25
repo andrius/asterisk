@@ -840,7 +840,11 @@ jobs:
           for final_tag in "${TAG_ARRAY[@]}"; do
             final_tag=$(echo "$final_tag" | xargs)
             echo "Creating manifest for: $final_tag"
-            docker buildx imagetools create --tag "$final_tag" $DIGEST_IMAGES
+            for attempt in 1 2 3; do
+              docker buildx imagetools create --tag "$final_tag" $DIGEST_IMAGES && break
+              [ "$attempt" -lt 3 ] || exit 1
+              sleep $((attempt * 15))
+            done
             echo "✅ Created multi-platform manifest: $final_tag"
           done
 
