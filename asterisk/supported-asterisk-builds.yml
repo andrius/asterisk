@@ -23,7 +23,7 @@ latest_builds:
         distribution: "edge"
         alpine_tree: "edge"
         alpine_role: "edge"
-        apk_version: "24.0.0_git20261207-r1"
+        apk_version: "25.0.0_git20261221-r1"
         apk_packages: ["srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
         architectures:
           - "amd64"
@@ -577,15 +577,6 @@ latest_builds:
           - "amd64"
           - "arm64"
 
-      - os: "alpine"
-        distribution: "edge"
-        alpine_tree: "edge"
-        alpine_role: "edge"
-        apk_version: "22.11.0-r1"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
     superseded_by: "22.12.0"
     deprecated_at: "2026-12-09T19:32:19Z"
   - version: "23.5.0"
@@ -604,15 +595,6 @@ latest_builds:
           - "arm64"
         additional_tags: "experimental"
 
-      - os: "alpine"
-        distribution: "edge"
-        alpine_tree: "edge"
-        alpine_role: "edge"
-        apk_version: "23.5.0-r1"
-        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
-        architectures:
-          - "amd64"
-          - "arm64"
     superseded_by: "23.6.0"
     deprecated_at: "2026-12-09T19:32:19Z"
   - version: "24.0.0-rc2"
@@ -708,6 +690,15 @@ latest_builds:
           - "arm64"
           - "armv7"
           - "armhf"
+      - os: "alpine"
+        distribution: "edge"
+        alpine_tree: "edge"
+        alpine_role: "edge"
+        apk_version: "22.12.0-r1"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
     additional_tags: "22"
   - version: "22.8-cert6"
     tarball_sha256: "e953c3fa570b69bb78eeba89e0d6287a75186fb6fbdd9f178ce0a1194a34d90a"
@@ -757,6 +748,15 @@ latest_builds:
           - "arm64"
           - "armv7"
           - "armhf"
+      - os: "alpine"
+        distribution: "edge"
+        alpine_tree: "edge"
+        alpine_role: "edge"
+        apk_version: "23.6.0-r1"
+        apk_packages: ["opus", "srtp", "curl", "speex", "fax", "odbc", "ldap", "pgsql", "prometheus", "mobile"]
+        architectures:
+          - "amd64"
+          - "arm64"
     additional_tags: "23"
   - version: "24.0.0"
     tarball_sha256: "ece42a75bc965180007c56b03f2fd1dc8484eb84fc4cddc090db0ee5d5da1af9"
