@@ -58,8 +58,10 @@ All supported Asterisk versions with automatic variant detection. Generated buil
 | **23.6.0** | 23 | Trixie | amd64, arm64 |
 | **23.6.0** | experimental | Forky | amd64, arm64 |
 | **23.6.0** | 23 | 3.25 | amd64, arm64, armv7, armhf |
+| **23.6.0** | 23 | Edge | amd64, arm64 |
 | **22.12.0** | 22 | Trixie | amd64, arm64 |
 | **22.12.0** | 22 | 3.25 | amd64, arm64, armv7, armhf |
+| **22.12.0** | 22 | Edge | amd64, arm64 |
 | **22.8-cert6** | 22-cert | Trixie | amd64, arm64 |
 | **22.8-cert6** | 22-cert | 3.25 | amd64, arm64, armv7, armhf |
 | **21.12.3** | 21 | Trixie | amd64, arm64 |
