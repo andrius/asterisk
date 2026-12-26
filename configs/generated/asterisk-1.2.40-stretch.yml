@@ -105,7 +105,6 @@ packages:
   - libspeex-dev
   - libspeexdsp-dev
   - libsqlite3-dev
-  - libssl-dev
   - libtool
   - libvorbis-dev
   - libxml2-dev
@@ -123,6 +122,7 @@ packages:
   - uuid-dev
   - xmlstarlet
   - libsrtp0-dev
+  - libssl1.0-dev
   eol_setup:
   - echo "APT::Get::force-yes \"true\";" > /etc/apt/apt.conf.d/90-force-yes
   - echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/90-disable-validity-check
@@ -158,7 +158,7 @@ packages:
   - unixodbc
   - uuid
   - libcurl3
-  - libssl1.1
+  - libssl1.0.2
   - libsrtp0
   - libncurses5
   - libpqxx-4.0v5

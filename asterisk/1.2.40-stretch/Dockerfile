@@ -39,9 +39,10 @@ RUN apt-get update \
         build-essential autoconf binutils-dev curl file libcurl4-openssl-dev \
         libedit-dev libgsm1-dev libicu-dev libjansson-dev libncurses-dev libogg-dev \
         libpopt-dev libpqxx-dev libresample1-dev libspandsp-dev libspeex-dev \
-        libspeexdsp-dev libsqlite3-dev libssl-dev libtool libvorbis-dev libxml2-dev \
+        libspeexdsp-dev libsqlite3-dev libtool libvorbis-dev libxml2-dev \
         libxslt1-dev make odbcinst patch pkg-config portaudio19-dev procps \
         python3-dev unixodbc unixodbc-dev uuid uuid-dev xmlstarlet libsrtp0-dev \
+        libssl1.0-dev \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p ${TMPDIR} && chmod 777 ${TMPDIR}
@@ -91,8 +92,8 @@ RUN apt-get update \
         binutils ca-certificates curl gettext-base libedit2 libgsm1 libjansson4 \
         libogg0 libopus0 libpopt0 libresample1 libspandsp2 libspeex1 libspeexdsp1 \
         libsqlite3-0 libvorbis0a libxml2 libxslt1.1 odbcinst portaudio19-dev procps \
-        python3 unixodbc uuid libcurl3 libssl1.1 libsrtp0 libncurses5 libpqxx-4.0v5 \
-        libicu57 \
+        python3 unixodbc uuid libcurl3 libssl1.0.2 libsrtp0 libncurses5 \
+        libpqxx-4.0v5 libicu57 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
