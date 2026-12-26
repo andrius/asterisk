@@ -16,12 +16,18 @@ eol_setup:
   - 'echo "deb [check-valid-until=no] http://archive.debian.org/debian-security/ stretch/updates main contrib non-free" >> /etc/apt/sources.list'
 
 # Stretch-specific package versions
+# Old Asterisk lines build against OpenSSL 1.0 here: libssl1.0-dev provides
+# the headers, libssl-dev (OpenSSL 1.1) is excluded, and the runtime keeps
+# libssl1.0.2.
 package_overrides:
   build:
     - libsrtp0-dev
+    - libssl1.0-dev
+  exclude_build:
+    - libssl-dev
   runtime:
     - libcurl3
-    - libssl1.1
+    - libssl1.0.2
     - libsrtp0
     - libncurses5
     - libpqxx-4.0v5

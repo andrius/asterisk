@@ -34,6 +34,7 @@ latest_builds:
       - os: "debian"
         distribution: "stretch"
         template: "debian-stretch-legacy-addons"
+        reason: "Does not build on trixie: GCC 14 rejects its editline configure script"
         architectures:
           - "amd64"
 
@@ -43,8 +44,10 @@ latest_builds:
     additional_tags: "1.4"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
-        template: "debian-jessie-legacy-addons"
+        distribution: "trixie"
+        template: "debian-trixie-legacy-addons"
+        cc: "gcc -fpermissive -fgnu89-inline"
+        build_packages: ["libltdl-dev"]
         architectures:
           - "amd64"
 
@@ -54,8 +57,10 @@ latest_builds:
     additional_tags: "1.6"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
-        template: "debian-jessie-legacy-addons"
+        distribution: "trixie"
+        template: "debian-trixie-legacy-addons"
+        cc: "gcc -fpermissive -fgnu89-inline"
+        build_packages: ["libltdl-dev"]
         architectures:
           - "amd64"
 
@@ -73,8 +78,10 @@ latest_builds:
     additional_tags: "1.8"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
-        template: "debian-jessie-legacy"
+        distribution: "stretch"
+        template: "debian-stretch-legacy"
+        cc: "gcc -fgnu89-inline -DSSLv3_client_method=SSLv23_client_method"
+        reason: "Needs OpenSSL 1.0; stretch is the last Debian that has it"
         architectures:
           - "amd64"
 
@@ -91,8 +98,10 @@ latest_builds:
     additional_tags: "10"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
-        template: "debian-jessie-legacy"
+        distribution: "stretch"
+        template: "debian-stretch-legacy"
+        cc: "gcc -fgnu89-inline -DSSLv3_client_method=SSLv23_client_method"
+        reason: "Needs OpenSSL 1.0; stretch is the last Debian that has it"
         architectures:
           - "amd64"
 
@@ -101,8 +110,10 @@ latest_builds:
     additional_tags: "11"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
-        template: "debian-jessie-asterisk-11"
+        distribution: "stretch"
+        template: "debian-stretch-asterisk-11"
+        cc: "gcc -fgnu89-inline"
+        reason: "Needs OpenSSL 1.0; stretch is the last Debian that has it"
         architectures:
           - "amd64"
 
@@ -111,7 +122,9 @@ latest_builds:
     additional_tags: "11-cert"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
+        distribution: "stretch"
+        cc: "gcc -fgnu89-inline -DSSLv3_client_method=SSLv23_client_method"
+        reason: "Needs OpenSSL 1.0; stretch is the last Debian that has it"
         architectures:
           - "amd64"
 
@@ -120,7 +133,9 @@ latest_builds:
     additional_tags: "12"
     os_matrix:
       - os: "debian"
-        distribution: "jessie"
+        distribution: "stretch"
+        cc: "gcc -fgnu89-inline -DSSLv3_client_method=SSLv23_client_method"
+        reason: "Needs OpenSSL 1.0; stretch is the last Debian that has it"
         architectures:
           - "amd64"
 
@@ -129,7 +144,8 @@ latest_builds:
     additional_tags: "13"
     os_matrix:
       - os: "debian"
-        distribution: "buster"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
         architectures:
           - "amd64"
 
@@ -138,7 +154,9 @@ latest_builds:
     additional_tags: "13-cert"
     os_matrix:
       - os: "debian"
-        distribution: "buster"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
+        better_backtraces: false
         architectures:
           - "amd64"
 
@@ -147,7 +165,10 @@ latest_builds:
     additional_tags: "14"
     os_matrix:
       - os: "debian"
-        distribution: "buster"
+        distribution: "trixie"
+        cc: "gcc -fpermissive -DAES_128_GCM_KEYSIZE_WSALT=SRTP_AES_GCM_128_KEY_LEN_WSALT -DAES_256_GCM_KEYSIZE_WSALT=SRTP_AES_GCM_256_KEY_LEN_WSALT"
+        build_packages: ["libltdl-dev"]
+        better_backtraces: false
         architectures:
           - "amd64"
 
@@ -164,7 +185,9 @@ latest_builds:
     additional_tags: "15"
     os_matrix:
       - os: "debian"
-        distribution: "buster"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
+        better_backtraces: false
         architectures:
           - "amd64"
 
@@ -173,7 +196,8 @@ latest_builds:
     additional_tags: "16"
     os_matrix:
       - os: "debian"
-        distribution: "bookworm"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
         architectures:
           - "amd64"
 
@@ -191,7 +215,8 @@ latest_builds:
     additional_tags: "16-cert"
     os_matrix:
       - os: "debian"
-        distribution: "buster"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
         architectures:
           - "amd64"
 
@@ -200,7 +225,8 @@ latest_builds:
     additional_tags: "17"
     os_matrix:
       - os: "debian"
-        distribution: "bookworm"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
         architectures:
           - "amd64"
 
@@ -239,7 +265,8 @@ latest_builds:
     additional_tags: "19"
     os_matrix:
       - os: "debian"
-        distribution: "bookworm"
+        distribution: "trixie"
+        cc: "gcc -fpermissive"
         architectures:
           - "amd64"
 
@@ -782,7 +809,7 @@ latest_builds:
 metadata:
   generated_at: "2026-12-09T04:33:13Z"
   supported_os:
-    debian: ["stretch", "jessie", "buster", "bullseye", "bookworm", "trixie", "forky"]
+    debian: ["stretch", "trixie", "forky"]
   supported_architectures: ["amd64", "arm64"]
   mode: "manual"
   git_support: true
