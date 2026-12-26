@@ -573,15 +573,15 @@ generate_yaml_output() {
     fi
   else
     # Full mode - generate complete new file
-    local supported_os=(
-      "debian:stretch"
-      "debian:jessie"
-      "debian:buster"
-      "debian:bullseye"
-      "debian:bookworm"
-      "debian:trixie"
-    )
-    local supported_architectures=("amd64" "arm64")
+    local default_matrix=$(load_default_matrix)
+    if [[ $? -ne 0 ]]; then
+      echo "ERROR: Failed to load default build matrix. Aborting." >&2
+      exit 1
+    fi
+
+    IFS='|' read -r default_os default_dist default_archs <<<"$default_matrix"
+    local -a archs_array
+    read -ra archs_array <<<"$default_archs"
 
     {
       echo "# Latest Asterisk Build Matrix"
@@ -592,15 +592,11 @@ generate_yaml_output() {
       for version in "${new_versions[@]}"; do
         echo "  - version: \"$version\""
         echo "    os_matrix:"
-
-        for os_entry in "${supported_os[@]}"; do
-          IFS=':' read -r os dist <<<"$os_entry"
-          echo "      - os: \"$os\""
-          echo "        distribution: \"$dist\""
-          echo "        architectures:"
-          for arch in "${supported_architectures[@]}"; do
-            echo "          - \"$arch\""
-          done
+        echo "      - os: \"$default_os\""
+        echo "        distribution: \"$default_dist\""
+        echo "        architectures:"
+        for arch in "${archs_array[@]}"; do
+          echo "          - \"$arch\""
         done
         echo ""
       done
@@ -608,7 +604,7 @@ generate_yaml_output() {
       echo "metadata:"
       echo "  generated_at: \"$(date -u '+%Y-%m-%dT%H:%M:%SZ')\""
       echo "  supported_os:"
-      echo "    debian: [\"bookworm\", \"trixie\"]"
+      echo "    debian: [\"$default_dist\"]"
       echo "  supported_architectures: [\"amd64\", \"arm64\"]"
       echo "  total_versions: ${#new_versions[@]}"
       echo "  mode: \"full\""
