@@ -27,9 +27,10 @@ apk_pin_tag: "andrius-asterisk"
 # "v3.<minor>" for minor in [min..max] plus (optionally) "edge"; a tree counts
 # as live only if it publishes >=1 asterisk package on >=1 arch, so unpublished
 # or empty (mid-backfill) trees are ignored - never hardcoded.
-# min is the oldest Alpine we still build images on: trees below it get no
-# members, even while the sibling keeps publishing them as its PREVIOUS base.
-# Raise it once the sibling has published every line on a new Alpine stable.
+# min is only the first Alpine release probed, to save requests - trees below
+# it are never fetched. It needs no raising when a new Alpine ships: per-line
+# selection keeps a member on an older tree for as long as a line it carries
+# is missing from the newest one.
 apk_probe_minor_min: 25
 apk_probe_minor_max: 40
 apk_probe_include_edge: true
