@@ -139,9 +139,15 @@ jobs:
               echo "=========================================="
 
               MISSING_FILES=()
+              # The Debian of a new version comes from the same place the
+              # generator uses: default_matrix.distribution.
+              DIST=$(grep -A10 '^default_matrix:' config/default-build-matrix.yml | grep '^  distribution:' | sed 's/.*: *"\([^"]*\)".*/\1/')
+              if [ -z "$DIST" ]; then
+                echo "❌ Cannot read default_matrix.distribution from config/default-build-matrix.yml"
+                exit 1
+              fi
+
               for version in $NEW_VERSIONS; do
-                # Extract distribution from YAML (assume trixie for modern versions)
-                DIST="trixie"
 
                 # Check YAML config
                 [ ! -f "configs/generated/asterisk-${version}-${DIST}.yml" ] && \
@@ -464,10 +470,26 @@ jobs:
           echo "_Discovery completed: $(date '+%Y-%m-%d %H:%M:%S UTC')_" >> $GITHUB_STEP_SUMMARY
 
 
+  # Debian rule watch: compare deb.debian.org's stable Codename with
+  # default_matrix.distribution and open an issue on drift. A separate job on
+  # purpose - its failure never stops release discovery.
+  debian-stable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check Debian stable against default-build-matrix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/check-debian-stable.sh
+
   # Telegram ping to the owner when an unattended run fails. Requires repo
   # secret TELEGRAM_BOT_TOKEN + variable TELEGRAM_CHAT_ID; skips with a warning when unset.
   notify-failure:
-    needs: [discover-and-update]
+    needs: [discover-and-update, debian-stable]
     if: failure()
     runs-on: ubuntu-latest
     steps:
