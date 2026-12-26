@@ -34,7 +34,7 @@ latest_builds:
       - os: "debian"
         distribution: "stretch"
         template: "debian-stretch-legacy-addons"
-        reason: "Does not build on trixie: GCC 14 rejects its editline configure script"
+        reason: "Not compared on trixie: the image does not start on stretch either (Unable to init groups)"
         architectures:
           - "amd64"
 
@@ -80,6 +80,7 @@ latest_builds:
       - os: "debian"
         distribution: "stretch"
         template: "debian-stretch-legacy"
+        # OpenSSL on stretch has no SSLv3: tlsclientmethod=sslv3 negotiates TLS (also 10, 11-cert, 12)
         cc: "gcc -fgnu89-inline -DSSLv3_client_method=SSLv23_client_method"
         reason: "Needs OpenSSL 1.0; stretch is the last Debian that has it"
         architectures:
