@@ -13,6 +13,7 @@ import yaml
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 
+from dockerfile_generator import DockerfileGenerator  # noqa: E402
 from template_generator import DRYTemplateGenerator  # noqa: E402
 
 
@@ -87,3 +88,41 @@ class TestNewDebianStable:
         result, calls = self._run(tmp_path, "")
         assert result.returncode != 0
         assert "issue create" not in calls
+
+
+class TestBuildSettingsFromTheMatrix:
+    """Old code needs compiler flags on a new Debian; they sit next to its name."""
+
+    def _render(self, tmp_path, version, **settings):
+        matrix = tmp_path / "builds.yml"
+        matrix.write_text(yaml.safe_dump({"latest_builds": [{
+            "version": version,
+            "os_matrix": [{"os": "debian", "distribution": STABLE,
+                           "architectures": ["amd64"], **settings}],
+        }]}))
+        generator = DRYTemplateGenerator(os.path.join(ROOT, "templates"))
+        generator.supported_builds_file = str(matrix)
+        config = tmp_path / "config.yml"
+        config.write_text(yaml.safe_dump(generator.generate_config(version, STABLE), sort_keys=False))
+        renderer = DockerfileGenerator(os.path.join(ROOT, "templates", "dockerfile"), None)
+        return (renderer.generate_dockerfile(str(config), format_dockerfile=False),
+                renderer.generate_build_script(str(config)))
+
+    def test_without_settings_nothing_changes(self, tmp_path):
+        for version in ("16.30.1", "1.4.44"):
+            dockerfile, build = self._render(tmp_path, version)
+            assert "ENV CC=" not in dockerfile
+            assert "libltdl-dev" not in dockerfile
+            assert "--enable BETTER_BACKTRACES" in build
+
+    def test_settings_reach_the_build(self, tmp_path):
+        for version in ("16.30.1", "11.25.3", "10.12.4", "1.4.44"):
+            dockerfile, build = self._render(
+                tmp_path, version, cc="gcc -fpermissive -DA=B",
+                build_packages=["libltdl-dev"], better_backtraces=False)
+            builder, runtime = dockerfile.split("STAGE 2", 1)
+            assert 'ENV CC="gcc -fpermissive -DA=B"' in builder
+            assert builder.index("ENV CC=") < builder.index("./build.sh")
+            assert "libltdl-dev" in builder and "libltdl-dev" not in runtime
+            assert "menuselect --disable BUILD_NATIVE" in build
+            assert "--enable BETTER_BACKTRACES" not in build
