@@ -9,10 +9,11 @@ Responsibilities:
   - parse_apkindex: APKINDEX.tar.gz bytes -> flat package records.
   - resolve_pkgver: our version label -> the exact published pkgver (identity,
     the cert 4-component rule, the git newest-snapshot rule).
-  - derive_roles: live vX.Y trees -> stable/previous; edge -> edge.
   - resolve_alpine_members: the whole mapping, including the desired-subpackage
-    intersection, arch resolution, the at-most-one-member-per-(line,tree)
-    dedup invariant, and the drift report.
+    intersection, arch resolution, the at-most-one-member-per-(line,tree) dedup
+    and one-numbered-tree-per-line invariants (a line is built only on the
+    newest Alpine release that carries it, with alpine_role "stable"), and the
+    drift report.
 
 The tree/pin/repo URL are NOT emitted here - the generator derives them from
 the Alpine version (``lib.template_generator.alpine_tree``). A member carries
@@ -238,26 +239,16 @@ def resolve_pkgver(label: str, pkgvers) -> Optional[str]:
     return max(matches, key=_pkgver_full_sort_key)
 
 
-def derive_roles(live_trees) -> Dict[str, str]:
-    """Assign roles: highest live vX.Y -> stable, lower -> previous, edge -> edge."""
-    numeric = sorted(
-        (t for t in live_trees if t != "edge"),
-        key=lambda t: _pkgver_sort_key(t),
-    )
-    roles: Dict[str, str] = {}
-    for t in live_trees:
-        if t == "edge":
-            roles[t] = "edge"
-        elif numeric and t == numeric[-1]:
-            roles[t] = "stable"
-        else:
-            roles[t] = "previous"
-    return roles
-
-
 def _line_token(label: str) -> str:
     """Dedup bucket per Asterisk line; git is its own bucket."""
     return "git" if _is_git(label) else line_key(label)
+
+
+def _numbered_rank(member: Dict) -> Tuple:
+    """Competition rank for a line's numbered-tree member: newest Asterisk
+    release first, then the newest Alpine release (minor as a number)."""
+    return (_release_sort_key(member["apk_version"]),
+            _pkgver_sort_key(member["alpine_tree"]))
 
 
 def resolve_alpine_members(*, versions, indexes,
@@ -276,7 +267,9 @@ def resolve_alpine_members(*, versions, indexes,
         members are built - that is purely index-driven (decision #2).
 
     Returns ``(members_by_version, drift)``:
-      members_by_version: ``{label: [member_dict, ...]}`` (member per live tree).
+      members_by_version: ``{label: [member_dict, ...]}`` - one member on the
+        newest numbered Alpine tree that carries the line (role "stable"), plus
+        one on edge when published there.
       drift: ``{"no_apk": [active labels with no member, floor-filtered]}``.
     """
     desired = list(DESIRED_SUBPACKAGES if desired_subpackages is None
@@ -288,7 +281,6 @@ def resolve_alpine_members(*, versions, indexes,
         if any(any(r["name"] == "asterisk" for r in recs)
                for recs in per_arch.values())
     ]
-    roles = derive_roles(live_trees)
 
     # Per (tree, arch): the asterisk main pkgvers and, per pkgver, the set of
     # available subpackage short names.
@@ -335,7 +327,7 @@ def resolve_alpine_members(*, versions, indexes,
                 "os": "alpine",
                 "distribution": tree_to_distribution(tree),
                 "alpine_tree": tree,
-                "alpine_role": roles[tree],
+                "alpine_role": "edge" if tree == "edge" else "stable",
                 "apk_version": pkgver,
                 "apk_packages": packages,
                 "architectures": arches,
@@ -353,13 +345,28 @@ def resolve_alpine_members(*, versions, indexes,
                 _release_sort_key(incumbent[1]["apk_version"]):
             best[key] = (label, member)
 
+    # Invariant: a line is built on the newest Alpine release that carries it,
+    # and on no older one - among the numbered trees one member per line
+    # survives (the newest Asterisk release first, then the newest Alpine), so
+    # a surviving numbered tree always means role "stable". Edge members are
+    # exempt: one per line from the dedup above.
+    numbered: Dict[str, Tuple[str, Dict]] = {}  # line -> (label, member)
+    for (line, tree), (label, member) in best.items():
+        if tree == "edge":
+            continue
+        incumbent = numbered.get(line)
+        if incumbent is None or _numbered_rank(member) > _numbered_rank(incumbent[1]):
+            numbered[line] = (label, member)
+
     members_by_version: Dict[str, List[Dict]] = {}
     kept_labels = set()
     for label, member in best.values():
-        members_by_version.setdefault(label, []).append(member)
-        kept_labels.add(label)
-    # Deterministic order: trees by role (stable, previous, edge) then dist.
-    _role_rank = {"stable": 0, "previous": 1, "edge": 2}
+        if member["alpine_tree"] == "edge" or \
+                numbered[_line_token(label)][1] == member:
+            members_by_version.setdefault(label, []).append(member)
+            kept_labels.add(label)
+    # Deterministic order: stable numbered tree before edge, then dist.
+    _role_rank = {"stable": 0, "edge": 1}
     for label in members_by_version:
         members_by_version[label].sort(
             key=lambda m: (_role_rank.get(m["alpine_role"], 9), m["distribution"]))

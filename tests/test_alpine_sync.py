@@ -136,19 +136,6 @@ class TestResolvePkgver:
         assert A.resolve_pkgver("24.0.0-rc2", pkgvers) == "24.0.0_rc2-r1"
 
 
-class TestDeriveRoles:
-    def test_single_stable_and_edge(self):
-        roles = A.derive_roles(["v3.24", "edge"])
-        assert roles["v3.24"] == "stable"
-        assert roles["edge"] == "edge"
-
-    def test_highest_stable_lower_previous(self):
-        roles = A.derive_roles(["v3.24", "v3.25", "edge"])
-        assert roles["v3.25"] == "stable"
-        assert roles["v3.24"] == "previous"
-        assert roles["edge"] == "edge"
-
-
 class TestResolveMembersLive:
     def setup_method(self):
         self.members, self.drift = A.resolve_alpine_members(
