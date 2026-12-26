@@ -57,15 +57,17 @@ log "Configuring Asterisk modules..."
 # Disable BUILD_NATIVE optimization for container builds
 menuselect/menuselect --disable BUILD_NATIVE menuselect.makeopts
 
-{% if config.base.distribution != 'forky' -%}
-# Enable better backtraces for debugging
-menuselect/menuselect --enable BETTER_BACKTRACES menuselect.makeopts
-{% else -%}
+{% if config.base.distribution == 'forky' -%}
 # ponytail: BETTER_BACKTRACES left off on Debian forky - its binutils removed the
 # bfd_boolean type from <bfd.h>, so Asterisk's backtrace.c fails to compile. The
 # option is off by default, so omitting --enable is enough. Re-enable for all
 # distros once Asterisk upstream tracks the binutils >= 2.34 bfd API (also revisit
 # when trixie's binutils bumps past 2.33).
+{% elif not (config.asterisk.better_backtraces | default(true)) -%}
+# BETTER_BACKTRACES left off at the build matrix's request
+{% else -%}
+# Enable better backtraces for debugging
+menuselect/menuselect --enable BETTER_BACKTRACES menuselect.makeopts
 {% endif %}
 
 # Disable sound packages to reduce image size
