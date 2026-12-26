@@ -46,14 +46,6 @@ log "Configuring Asterisk modules with minimal approach..."
 menuselect/menuselect --disable-category MENUSELECT_CORE_SOUNDS menuselect.makeopts
 menuselect/menuselect --disable-category MENUSELECT_MOH menuselect.makeopts
 menuselect/menuselect --disable-category MENUSELECT_EXTRA_SOUNDS menuselect.makeopts
-{% if config.asterisk.cc is defined or config.asterisk.better_backtraces is defined -%}
-# Pin the build for old code on a new Debian (compiler settings from the build matrix)
-menuselect/menuselect --disable BUILD_NATIVE menuselect.makeopts
-{% if config.asterisk.better_backtraces | default(true) -%}
-# Enable better backtraces for debugging
-menuselect/menuselect --enable BETTER_BACKTRACES menuselect.makeopts
-{% endif %}
-{% endif %}
 
 log "Module configuration completed (minimal approach - let Asterisk choose defaults)"
 {% else -%}

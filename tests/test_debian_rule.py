@@ -125,5 +125,5 @@ class TestBuildSettingsFromTheMatrix:
             assert 'ENV CC="gcc -fpermissive -DA=B"' in builder
             assert builder.index("ENV CC=") < builder.index("./build.sh")
             assert "libltdl-dev" in builder and "libltdl-dev" not in runtime
-            assert "menuselect --disable BUILD_NATIVE" in build
+            assert "menuselect --disable-category MENUSELECT_MOH" in build
             assert "--enable BETTER_BACKTRACES" not in build
