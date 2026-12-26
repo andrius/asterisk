@@ -148,17 +148,37 @@ class DRYTemplateGenerator:
         else:
             return "modern"
 
-    def _determine_distribution(self, version: str) -> str:
-        """Determine the appropriate distribution based on version"""
-        # Distribution mapping based on version compatibility
-        if version.startswith(('1.', '10.', '11.', '12.')):
-            return "jessie"
-        elif version.startswith(('13.', '14.', '15.')):
-            return "buster"
-        elif version.startswith(('16.', '17.')):
-            return "bookworm"
-        else:
+    def _default_debian_distribution(self) -> str:
+        """Newest stable Debian, named once in config/default-build-matrix.yml."""
+        config_file = self.templates_dir.parent / "config" / "default-build-matrix.yml"
+        try:
+            with open(config_file, 'r') as f:
+                data = yaml.safe_load(f)
+        except (FileNotFoundError, OSError):
             return "trixie"
+        return (data or {}).get("default_matrix", {}).get("distribution") or "trixie"
+
+    def _determine_distribution(self, version: str) -> str:
+        """Determine the distribution for a version from the build matrix.
+
+        The version's Debian os_matrix member decides (active or deprecated
+        alike); a version with no Debian member gets default_matrix.distribution
+        from config/default-build-matrix.yml - the newest stable Debian.
+        """
+        builds_file = self._resolve_supported_builds_file()
+        if builds_file:
+            try:
+                with open(builds_file, 'r') as f:
+                    data = yaml.safe_load(f)
+                for build in (data or {}).get("latest_builds", []):
+                    if build.get("version") != version:
+                        continue
+                    for member in build.get("os_matrix", []) or []:
+                        if member.get("os") == "debian":
+                            return member["distribution"]
+            except (FileNotFoundError, OSError):
+                pass
+        return self._default_debian_distribution()
 
     def _resolve_packages(self, context: TemplateContext) -> Dict[str, List[str]]:
         """Resolve package lists using DRY architecture"""
