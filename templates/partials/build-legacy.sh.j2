@@ -26,8 +26,10 @@ log "Configuring Asterisk modules with minimal approach..."
 # Disable BUILD_NATIVE to avoid platform issues
 menuselect/menuselect --disable BUILD_NATIVE menuselect.makeopts
 
+{% if config.asterisk.better_backtraces | default(true) -%}
 # Enable better backtraces for debugging
 menuselect/menuselect --enable BETTER_BACKTRACES menuselect.makeopts
+{% endif %}
 
 # Disable sound categories to reduce image size
 menuselect/menuselect --disable-category MENUSELECT_CORE_SOUNDS menuselect.makeopts

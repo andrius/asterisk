@@ -35,10 +35,6 @@ on:
           - ""
           - "forky"
           - "trixie"
-          - "bookworm"
-          - "bullseye"
-          - "buster"
-          - "jessie"
           - "stretch"
 
 jobs:

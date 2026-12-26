@@ -148,17 +148,27 @@ class DRYTemplateGenerator:
         else:
             return "modern"
 
-    def _determine_distribution(self, version: str) -> str:
-        """Determine the appropriate distribution based on version"""
-        # Distribution mapping based on version compatibility
-        if version.startswith(('1.', '10.', '11.', '12.')):
-            return "jessie"
-        elif version.startswith(('13.', '14.', '15.')):
-            return "buster"
-        elif version.startswith(('16.', '17.')):
-            return "bookworm"
-        else:
+    def _default_debian_distribution(self) -> str:
+        """Newest stable Debian, named once in config/default-build-matrix.yml."""
+        config_file = self.templates_dir.parent / "config" / "default-build-matrix.yml"
+        try:
+            with open(config_file, 'r') as f:
+                data = yaml.safe_load(f)
+        except (FileNotFoundError, OSError):
             return "trixie"
+        return (data or {}).get("default_matrix", {}).get("distribution") or "trixie"
+
+    def _determine_distribution(self, version: str) -> str:
+        """Determine the distribution for a version from the build matrix.
+
+        The version's Debian os_matrix member decides (active or deprecated
+        alike); a version with no Debian member gets default_matrix.distribution
+        from config/default-build-matrix.yml - the newest stable Debian.
+        """
+        for member in self._matrix_build(version).get("os_matrix", []) or []:
+            if member.get("os") == "debian":
+                return member["distribution"]
+        return self._default_debian_distribution()
 
     def _resolve_packages(self, context: TemplateContext) -> Dict[str, List[str]]:
         """Resolve package lists using DRY architecture"""
@@ -187,6 +197,11 @@ class DRYTemplateGenerator:
         variant_packages = context.variant_config.get("packages", {})
         packages["build"].extend(variant_packages.get("build", []))
         packages["runtime"].extend(variant_packages.get("runtime", []))
+
+        # Packages pinned next to the version's Debian release join the build
+        # list only (old code may need one extra library on a newer Debian).
+        packages["build"].extend(self._lookup_build_settings(
+            context.version, context.distribution).get("build_packages", []))
 
         # Apply per-distribution exclusions (e.g. forky obsoleted libxml2 -> libxml2-16)
         build_exclude = set(dist_overrides.get("exclude_build", []))
@@ -255,6 +270,15 @@ class DRYTemplateGenerator:
             asterisk_config.setdefault("addons", {})
             if isinstance(asterisk_config.get("addons"), dict):
                 asterisk_config["addons"]["checksum"] = checksums["addons_sha256"]
+
+        # Compile settings from the version's Debian matrix member: the builder
+        # stage's ENV CC and the BETTER_BACKTRACES menuselect toggle. Written
+        # only when the matrix sets them (old code on a newer Debian).
+        settings = self._lookup_build_settings(context.version, context.distribution)
+        if settings.get("cc"):
+            asterisk_config["cc"] = settings["cc"]
+        if "better_backtraces" in settings:
+            asterisk_config["better_backtraces"] = settings["better_backtraces"]
 
         return asterisk_config
 
@@ -368,6 +392,26 @@ class DRYTemplateGenerator:
         default = self.templates_dir.parent / "asterisk" / "supported-asterisk-builds.yml"
         return default if default.exists() else None
 
+    def _matrix_build(self, version: str) -> Dict[str, Any]:
+        """The build-matrix entry (a ``latest_builds`` member) for a version.
+
+        Shared opener for every per-version matrix lookup (checksums,
+        distribution, alpine facts, build settings). Returns {} when the
+        matrix file is absent, unreadable, or has no such version.
+        """
+        builds_file = self._resolve_supported_builds_file()
+        if not builds_file:
+            return {}
+        try:
+            with open(builds_file, 'r') as f:
+                data = yaml.safe_load(f)
+        except (FileNotFoundError, OSError):
+            return {}
+        for build in (data or {}).get("latest_builds", []):
+            if build.get("version") == version:
+                return build
+        return {}
+
     def _lookup_checksums(self, version: str) -> Dict[str, Optional[str]]:
         """Look up tarball_sha256 / addons_sha256 for a version from the matrix.
 
@@ -378,24 +422,36 @@ class DRYTemplateGenerator:
         tag-lifecycle round-trips untouched (unit-tested in
         test_apply_tag_lifecycle.py).
         """
-        builds_file = self._resolve_supported_builds_file()
-        if not builds_file:
-            return {}
-        try:
-            with open(builds_file, 'r') as f:
-                data = yaml.safe_load(f)
-        except (FileNotFoundError, OSError):
-            return {}
-
+        build = self._matrix_build(version)
         result: Dict[str, Optional[str]] = {}
-        for build in (data or {}).get("latest_builds", []):
-            if build.get("version") == version:
-                if build.get("tarball_sha256"):
-                    result["tarball_sha256"] = build["tarball_sha256"]
-                if build.get("addons_sha256"):
-                    result["addons_sha256"] = build["addons_sha256"]
-                break
+        if build.get("tarball_sha256"):
+            result["tarball_sha256"] = build["tarball_sha256"]
+        if build.get("addons_sha256"):
+            result["addons_sha256"] = build["addons_sha256"]
         return result
+
+    def _lookup_build_settings(self, version: str, distribution: str) -> Dict[str, Any]:
+        """Compiler settings recorded on a version's Debian os_matrix member.
+
+        An old Asterisk line moved onto a newer Debian sometimes needs a
+        lenient compiler (``cc``), one extra build package (``build_packages``)
+        or BETTER_BACKTRACES switched off (``better_backtraces``). They sit
+        next to the distribution on the ``os: debian`` member. Only the fields
+        that are actually set come back, so versions without settings generate
+        byte-identical configs.
+        """
+        for member in self._matrix_build(version).get("os_matrix", []) or []:
+            if member.get("os") != "debian" or str(member.get("distribution")) != str(distribution):
+                continue
+            settings: Dict[str, Any] = {}
+            if member.get("cc"):
+                settings["cc"] = member["cc"]
+            if member.get("build_packages"):
+                settings["build_packages"] = member["build_packages"]
+            if isinstance(member.get("better_backtraces"), bool):
+                settings["better_backtraces"] = member["better_backtraces"]
+            return settings
+        return {}
 
     def _lookup_git_sha(self) -> Optional[str]:
         """Read the git short SHA recorded in the build matrix.
@@ -430,28 +486,16 @@ class DRYTemplateGenerator:
         version). Absent entry -> empty dict (config generates with the
         derivable fields only; validate-generation flags a missing apk_version).
         """
-        builds_file = self._resolve_supported_builds_file()
-        if not builds_file:
-            return {}
-        try:
-            with open(builds_file, 'r') as f:
-                data = yaml.safe_load(f)
-        except (FileNotFoundError, OSError):
-            return {}
-
-        for build in (data or {}).get("latest_builds", []):
-            if build.get("version") != version:
-                continue
-            for member in build.get("os_matrix", []) or []:
-                if member.get("os") == "alpine" and str(member.get("distribution")) == str(distribution):
-                    facts: Dict[str, Any] = {}
-                    if member.get("apk_version"):
-                        facts["apk_version"] = member["apk_version"]
-                    if member.get("apk_packages"):
-                        facts["apk_packages"] = member["apk_packages"]
-                    if member.get("architectures"):
-                        facts["architectures"] = member["architectures"]
-                    return facts
+        for member in self._matrix_build(version).get("os_matrix", []) or []:
+            if member.get("os") == "alpine" and str(member.get("distribution")) == str(distribution):
+                facts: Dict[str, Any] = {}
+                if member.get("apk_version"):
+                    facts["apk_version"] = member["apk_version"]
+                if member.get("apk_packages"):
+                    facts["apk_packages"] = member["apk_packages"]
+                if member.get("architectures"):
+                    facts["architectures"] = member["architectures"]
+                return facts
         return {}
 
     def _resolve_alpine_config(self, version: str, distribution: str,
