@@ -32,7 +32,8 @@ Steps:
 - build every version on it
 - move the versions that work and write a `reason` next to the Debian of each version that stays behind.' "$codename" "$codename" "$codename")
 
-if [ -n "$(gh issue list --state open --search "$title in:title")" ]; then
+existing=$(gh issue list --state open --search "$title in:title") || exit 1
+if [ -n "$existing" ]; then
   echo "Open issue already tracks this: $title"
   exit 0
 fi

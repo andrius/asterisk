@@ -573,8 +573,8 @@ generate_yaml_output() {
     fi
   else
     # Full mode - generate complete new file
-    local default_matrix=$(load_default_matrix)
-    if [[ $? -ne 0 ]]; then
+    local default_matrix
+    if ! default_matrix=$(load_default_matrix); then
       echo "ERROR: Failed to load default build matrix. Aborting." >&2
       exit 1
     fi
