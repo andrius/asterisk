@@ -34,6 +34,14 @@ def _active_debian_members():
                 yield build["version"], member
 
 
+def test_older_debian_has_a_reason():
+    """forky is an early check of the next Debian; everything else is older."""
+    members = list(_active_debian_members())
+    assert any(m["distribution"] == STABLE for _, m in members)
+    assert [(v, m["distribution"]) for v, m in members
+            if m["distribution"] not in (STABLE, "forky") and not m.get("reason")] == []
+
+
 class TestDistributionComesFromTheMatrix:
     def setup_method(self):
         self.generator = DRYTemplateGenerator(os.path.join(ROOT, "templates"))
