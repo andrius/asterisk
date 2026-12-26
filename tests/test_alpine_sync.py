@@ -237,6 +237,41 @@ class TestResolveMembersLive:
         assert self._member("18.26.4", "3.24") is None
 
 
+def _index(*pkgvers):
+    """Minimal records: an asterisk main package per pkgver."""
+    return {"x86_64": [{"name": "asterisk", "version": v, "arch": "x86_64"} for v in pkgvers]}
+
+
+class TestNewestAlpinePerLine:
+    """A line gets the newest Alpine release that carries it, and no older one."""
+
+    def _resolve(self, indexes, *labels):
+        members, _ = A.resolve_alpine_members(
+            versions=[{"version": v, "active": True} for v in labels], indexes=indexes)
+        return {v: [(m["distribution"], m["alpine_role"]) for m in ms]
+                for v, ms in members.items()}
+
+    def test_older_alpine_is_dropped_once_the_newer_one_has_the_line(self):
+        got = self._resolve({"v3.25": _index("22.12.0-r1"), "v3.26": _index("22.12.0-r0"),
+                             "edge": _index("22.12.0-r0")}, "22.12.0")
+        assert got == {"22.12.0": [("3.26", "stable"), ("edge", "edge")]}
+
+    def test_line_only_on_the_older_alpine_keeps_it_and_its_tags(self):
+        # role "stable" is what gives a member the implicit tags (16-alpine).
+        got = self._resolve({"v3.25": _index("22.12.0-r1", "16.30.1-r1"),
+                             "v3.26": _index("22.12.0-r0")}, "22.12.0", "16.30.1")
+        assert got == {"22.12.0": [("3.26", "stable")], "16.30.1": [("3.25", "stable")]}
+
+    def test_newest_asterisk_outranks_newest_alpine(self):
+        got = self._resolve({"v3.25": _index("22.12.0-r1"), "v3.26": _index("22.11.0-r1")},
+                            "22.11.0", "22.12.0")
+        assert got == {"22.12.0": [("3.25", "stable")]}
+
+    def test_alpine_minor_is_compared_as_a_number(self):
+        got = self._resolve({"v3.9": _index("22.12.0-r1"), "v3.10": _index("22.12.0-r1")}, "22.12.0")
+        assert got == {"22.12.0": [("3.10", "stable")]}
+
+
 class TestPerLineDedup:
     """At most one alpine member per (line, tree): the newest pkgver wins."""
 
