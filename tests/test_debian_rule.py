@@ -104,12 +104,13 @@ class TestBuildSettingsFromTheMatrix:
         generator.supported_builds_file = str(matrix)
         config = tmp_path / "config.yml"
         config.write_text(yaml.safe_dump(generator.generate_config(version, STABLE), sort_keys=False))
-        renderer = DockerfileGenerator(os.path.join(ROOT, "templates", "dockerfile"), None)
-        return (renderer.generate_dockerfile(str(config), format_dockerfile=False),
-                renderer.generate_build_script(str(config)))
+        templates = os.path.join(ROOT, "templates")
+        return (DockerfileGenerator(os.path.join(templates, "dockerfile"), None)
+                .generate_dockerfile(str(config), format_dockerfile=False),
+                DockerfileGenerator(templates, None).generate_build_script(str(config)))
 
     def test_without_settings_nothing_changes(self, tmp_path):
-        for version in ("16.30.1", "1.4.44"):
+        for version in ("16.30.1", "10.12.4"):
             dockerfile, build = self._render(tmp_path, version)
             assert "ENV CC=" not in dockerfile
             assert "libltdl-dev" not in dockerfile
