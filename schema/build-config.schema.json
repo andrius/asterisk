@@ -172,6 +172,15 @@
             }
           }
         },
+        "cc": {
+          "type": "string",
+          "description": "Compiler command for the builder stage (ENV CC), e.g. 'gcc -fpermissive'. Present only when the version's Debian os_matrix member pins it (old code on a newer Debian).",
+          "examples": ["gcc -fpermissive"]
+        },
+        "better_backtraces": {
+          "type": "boolean",
+          "description": "menuselect BETTER_BACKTRACES toggle. Present only when the version's Debian os_matrix member sets it; false omits the --enable line from the build script."
+        },
         "codecs": {
           "type": "object",
           "description": "Codec configuration",

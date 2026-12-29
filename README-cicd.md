@@ -12,6 +12,25 @@ This repository implements an automated Asterisk release discovery and Docker im
 - **🏗️ Matrix Building**: Automated Docker image generation across multiple architectures
 - **🧪 Local Testing**: Comprehensive testing with `nektos/act`, plus a pytest suite for `lib/` and `scripts/`
 
+## 📌 What We Support
+
+We support Asterisk versions. The operating system is secondary.
+
+1. **The newest release of every Asterisk line, and only that one.** When 1.2.23 comes out, 1.2.22 is dropped (see [Tag Lifecycle](#7-tag-lifecycle--two-phase-deprecation)).
+2. **Each version is built on the newest stable Debian and the newest Alpine it works on.** "Works" means that it builds, starts and has the same modules as before, TLS included.
+3. **An older OS is used only for a version that does not work on a newer one.** Its entry in `supported-asterisk-builds.yml` says why, in `reason`; `tests/test_debian_rule.py` fails without it.
+
+`config/default-build-matrix.yml` names the newest stable Debian. `discover-releases.yml` compares it with Debian every day and opens an issue when a new stable release is out. Then every version is tried on it: the ones that work move, the others stay behind with a `reason`.
+
+An old version may need help from the compiler on a newer Debian. That goes next to its Debian release in `supported-asterisk-builds.yml`; all fields are optional:
+
+| Field | Meaning | Example |
+|---|---|---|
+| `cc` | compiler command, with flags | `"gcc -fpermissive"` |
+| `build_packages` | extra packages for the build stage | `["libltdl-dev"]` |
+| `better_backtraces` | `false` when the version does not know the binutils of that Debian | `false` |
+| `reason` | why the version is not on the newest stable Debian | `"Needs OpenSSL 1.0"` |
+
 ## 🏗️ Workflow Architecture
 
 ```

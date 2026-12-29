@@ -33,6 +33,10 @@ ENV DEBIAN_FRONTEND=${DEBIAN_FRONTEND}
 {% if build_opt.cache_mounts | default(true) -%}
 ENV TMPDIR="/tmp/asterisk_build"
 {% endif %}
+{% if config.asterisk.cc -%}
+# Compiler pinned by the build matrix (old code on a newer Debian)
+ENV CC="{{ config.asterisk.cc }}"
+{% endif %}
 
 {% if config.base.os == "debian" -%}
 # Create build directories first

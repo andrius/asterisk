@@ -1,6 +1,7 @@
 asterisk:
   addons:
     version: null
+  cc: gcc -fpermissive
   configure_options:
   - --with-pjproject-bundled
   - --with-ssl=ssl
@@ -34,8 +35,10 @@ asterisk:
     - chan_dahdi
     - chan_misdn
     - app_festival
-  opus_codec: null
+  opus_codec:
+    enabled: false
   source:
+    checksum: 854217b450b41360bc89a5bf732c30ca1e1296fadbc41d9cd7cfe5e15c6b4caa
     url_template: https://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-{version}.tar.gz
 base:
   distribution: trixie
@@ -111,11 +114,14 @@ packages:
   - libsrtp2-dev
   runtime:
   - binutils
+  - ca-certificates
   - curl
+  - gettext-base
   - libedit2
   - libgsm1
   - libjansson4
   - libogg0
+  - libopus0
   - libpopt0
   - libresample1
   - libspandsp2

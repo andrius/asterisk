@@ -485,7 +485,7 @@ These overrides are applied automatically during ANY config generation:
 ./scripts/build-asterisk.sh 22.10.1 --force-config
 
 # Build with specific distribution
-./scripts/build-asterisk.sh 19.8.1 debian bookworm
+./scripts/build-asterisk.sh 19.8.1 debian trixie
 
 # Preview build without execution
 ./scripts/build-asterisk.sh 22.10.1 --dry-run
